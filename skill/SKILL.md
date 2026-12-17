@@ -48,6 +48,8 @@ adb shell pm grant io.github.sigmasd.adbframe android.permission.POST_NOTIFICATI
   read the field back from `uiautomator dump`.
 - Find what to tap in `uiautomator dump` (by its text or content-desc) rather than guessing coordinates.
 - In share sheets and contact pickers, never tap a person: those send things.
+- Android hides the frame over its own file picker and permission dialogs (other apps' overlays aren't
+  allowed there). Don't tap through them: ask the person to choose and tap, then go on.
 - Keep it short. Someone is holding the phone; finish, stop the frame, and say what you did.
 - Screenshots (`screencap`) show their notifications, chats and apps: keep them to yourself unless they
   ask, and never publish one.
