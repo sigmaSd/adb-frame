@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application android:label="Phone border" android:icon="@android:drawable/ic_menu_view">
+        <!-- adb shell am start-foreground-service -n io.github.sigmasd.phoneborder/.Border
+             adb shell am stopservice -n io.github.sigmasd.phoneborder/.Border -->
+        <service
+            android:name=".Border"
+            android:exported="true"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Shows a frame around the screen while an assistant drives the phone over adb" />
+        </service>
+    </application>
+</manifest>
