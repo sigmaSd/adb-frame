@@ -1,4 +1,4 @@
-package io.github.sigmasd.phoneborder;
+package io.github.sigmasd.adbframe;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -18,10 +18,10 @@ import android.view.WindowManager;
 
 /**
  * A colored frame around the whole screen while it runs, so the person sees their phone is being driven
- * over adb. Taps go through it. Started and stopped from adb (see the manifest); each start keeps it
+ * over adb (by an assistant, say). Taps go through it, and the screen stays on. Started and stopped from adb (see the manifest); each start keeps it
  * another [IDLE] ms, so it goes by itself when the commands stop coming, even if nobody stops it.
  */
-public class Border extends Service {
+public class Frame extends Service {
     private static final long IDLE = 3 * 60 * 1000;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable end = this::stopSelf;
@@ -29,11 +29,13 @@ public class Border extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        // What the notification says: --es text "Claude is using your phone", say.
+        String text = intent != null && intent.getStringExtra("text") != null ? intent.getStringExtra("text") : "Your phone is being used over adb";
         NotificationManager nm = getSystemService(NotificationManager.class);
-        nm.createNotificationChannel(new NotificationChannel("border", "Phone in use", NotificationManager.IMPORTANCE_LOW));
-        Notification n = new Notification.Builder(this, "border")
-                .setSmallIcon(android.R.drawable.ic_menu_view)
-                .setContentTitle("Claude is using your phone")
+        nm.createNotificationChannel(new NotificationChannel("frame", "Phone in use", NotificationManager.IMPORTANCE_LOW));
+        Notification n = new Notification.Builder(this, "frame")
+                .setSmallIcon(R.drawable.ic_notification)
+                .setContentTitle(text)
                 .setContentText("The frame goes away when it's done.")
                 .setOngoing(true)
                 .build();
@@ -70,7 +72,7 @@ public class Border extends Service {
         p.alpha = 0.8f;
         p.setFitInsetsTypes(0);
         p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
-        p.setTitle("Phone border");
+        p.setTitle("adb frame");
         getSystemService(WindowManager.class).addView(frame, p);
     }
 

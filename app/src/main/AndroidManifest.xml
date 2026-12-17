@@ -5,11 +5,11 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <application android:label="Phone border" android:icon="@android:drawable/ic_menu_view">
-        <!-- adb shell am start-foreground-service -n io.github.sigmasd.phoneborder/.Border
-             adb shell am stopservice -n io.github.sigmasd.phoneborder/.Border -->
+    <application android:label="Frame" android:icon="@mipmap/ic_launcher">
+        <!-- adb shell am start-foreground-service -n io.github.sigmasd.adbframe/.Frame
+             adb shell am stopservice -n io.github.sigmasd.adbframe/.Frame -->
         <service
-            android:name=".Border"
+            android:name=".Frame"
             android:exported="true"
             android:foregroundServiceType="specialUse">
             <property
